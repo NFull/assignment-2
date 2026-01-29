@@ -10,13 +10,14 @@ const lines = raw.split('\n');
 	for (let i = 0; i < lines.length; i++) {
 		const line = lines[i].trim();
 		if (line.length === 0) continue;
-		const n = parseFloat(line);
-		if (!Number.isNaN(n)) {
-			numbers.push(n);
+            const n = parseFloat(line);
+            if (!Number.isNaN(n)) {
+                numbers.push(n);
 		}
 	}
 
 describe('Number Processor (using data/sample-numbers.txt)', () => {
+    
     test('sums the numbers', () => {
         expect(sumArr(numbers)).toBe(2597);
     });

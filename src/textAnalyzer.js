@@ -57,7 +57,6 @@ if (require.main === module) {
     const raw = fs.readFileSync(filePath, 'utf8');
 
     const lines = raw.split('\n');
-
     const words = [];
     for (let i = 0; i < lines.length; i++) {
         const parts = lines[i].split(' ');

@@ -1,22 +1,21 @@
+const { countWords, findLongestWord, countSentences } = require('../src/textAnalyzer');
+
 const fs = require('fs');
 const path = require('path');
 const filePath = path.join(__dirname, '..', 'data', 'sample-text.txt');
 const raw = fs.readFileSync(filePath, 'utf8');
 
 const lines = raw.split('\n');
-
-const words = [];
-for (let i = 0; i < lines.length; i++) {
-    const parts = lines[i].split(' ');
-    for (let j = 0; j < parts.length; j++) {
-        const w = parts[j].trim();
-        if (w.length > 0) {
-            words.push(w);
+    const words = [];
+    for (let i = 0; i < lines.length; i++) {
+        const parts = lines[i].split(' ');
+        for (let j = 0; j < parts.length; j++) {
+            const w = parts[j].trim();
+            if (w.length > 0) {
+                words.push(w);
+            }
         }
-    }
 }
-
-const { countWords, findLongestWord, countSentences } = require('../src/textAnalyzer');
 
 describe('Text Analyzer (using data/sample-text.txt)', () => {
     
