@@ -45,8 +45,18 @@ if (require.main === module) {
 	const fs = require('fs');
 	const path = require('path');
 	const filePath = path.join(__dirname, '..', 'data', 'sample-numbers.txt');
-	const raw = fs.readFileSync(filePath, 'utf8').trim();
-	const numbers = raw.split(/\r?\n/).map(Number).filter(n => !Number.isNaN(n));
+	const raw = fs.readFileSync(filePath, 'utf8');
+    
+	const lines = raw.split('\n');
+	const numbers = [];
+	for (let i = 0; i < lines.length; i++) {
+		const line = lines[i].trim();
+		if (line.length === 0) continue;
+		const n = parseFloat(line);
+		if (!Number.isNaN(n)) {
+			numbers.push(n);
+		}
+	}
 
 	const sum = sumArr(numbers);
 	const avg = calculateAverage(numbers);
